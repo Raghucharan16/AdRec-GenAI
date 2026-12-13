@@ -3,10 +3,12 @@ venv/
 .env
 .env/
 .venv/
+*_local.json
 
 # Folder to ignore
 TencentGR_1k/
 data/
+*_local
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

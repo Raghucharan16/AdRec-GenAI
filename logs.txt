@@ -1,0 +1,297 @@
+
+========================================================================
+[2026-12-13 07:46:33 UTC] PREFLIGHT 1/4: Checking repository files, embeddings & checkpoints
+========================================================================
+  [OK] embedding : kuairec\embeddings\item_llm_embeddings.npy (15.7 MB)
+  [OK] embedding : kuairec\embeddings\user_llm_embeddings.npy (10.5 MB)
+  [OK] embedding : kuairec\embeddings\user_llm_embeddings_generative.npy (10.5 MB)
+  [OK] mlp metric: LLM-rec\outputs\metrics\a1_baseline_mlp.json
+  [OK] mlp metric: LLM-rec\outputs\metrics\b1_llm_mlp.json
+  [OK] mlp metric: LLM-rec\outputs\metrics\b1_gen_llm_mlp.json
+  [OK] checkpoint: LLM-rec\outputs\checkpoints_v1_uniform_negatives\a2_id_transformer\global_step8080.valid_loss=0.9053\model.pt
+  [OK] checkpoint: LLM-rec\outputs\checkpoints_v1_uniform_negatives\b2_llm_transformer\global_step8080.valid_loss=1.0334\model.pt
+  [OK] checkpoint: LLM-rec\outputs\checkpoints_v1_uniform_negatives\b2_gen_llm_transformer\global_step8080.valid_loss=0.9749\model.pt
+
+========================================================================
+[2026-12-13 07:46:33 UTC] PREFLIGHT 3/4: Checking .venv and Python dependencies
+========================================================================
+  Host Python : C:\Users\venka\miniconda3\python.exe (3.13.11)
+  uv detected : C:\Users\venka\.local\bin\uv.EXE
+  [OK] Existing venv found at C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\.venv\Scripts\python.exe
+  [OK] All required packages already installed in .venv
+  [OK] Runtime probe (py|torch|cuda|pandas|st): 3.11.14|2.15.0+cpu|False|3.1.2|5.3.0
+
+========================================================================
+[2026-12-13 07:46:42 UTC] PREFLIGHT 2/4: Syncing LLM-rec/config/base.yaml paths to current workspace
+========================================================================
+  [UPDATED] LLM-rec\config\base.yaml
+    big_matrix_path   = C:/Users/venka/OneDrive/Desktop/AdRec-GenAI/kuairec/data/big_matrix.csv
+    small_matrix_path = C:/Users/venka/OneDrive/Desktop/AdRec-GenAI/kuairec/data/small_matrix.csv
+
+========================================================================
+[2026-12-13 07:46:42 UTC] PREFLIGHT 4/4: Checking KuaiRec CSV dataset in kuairec/data/
+========================================================================
+  [OK] Found existing kuairec\data\big_matrix.csv (1033.3 MB)
+  [CSV] big_matrix.csv                    1033.33 MB
+  [CSV] item_categories.csv                  0.11 MB
+  [CSV] item_daily_features.csv             81.88 MB
+  [CSV] kuairec_caption_category.csv         1.87 MB
+  [CSV] small_matrix.csv                   387.34 MB
+  [CSV] social_network.csv                   0.01 MB
+  [CSV] user_features.csv                    0.71 MB
+
+========================================================================
+[2026-12-13 07:46:42 UTC] STEP: Evaluate A2 (ID-Transformer, v1)
+========================================================================
+$ C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\.venv\Scripts\python.exe -m kuairec.test.main --dataset-root C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\kuairec\data --device cpu --checkpoint C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\LLM-rec\outputs\checkpoints_v1_uniform_negatives\a2_id_transformer\global_step8080.valid_loss=0.9053\model.pt --result-dir C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\LLM-rec\outputs\eval_results_local\a2_id_transformer
+
+Loaded KuaiRec interactions from C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\kuairec\data\big_matrix.csv with 7176 users and 10728 items.
+C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\kuairec\train\model.py:41: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.self_attn.num_heads is odd
+  self.encoder = nn.TransformerEncoder(encoder_layer, num_layers=num_blocks)
+
+  0%|          | 0/225 [00:00<?, ?it/s]
+  0%|          | 1/225 [00:00<01:32,  2.41it/s]
+ 10%|█         | 23/225 [00:00<00:03, 57.83it/s]
+ 20%|█▉        | 44/225 [00:00<00:01, 98.26it/s]
+ 28%|██▊       | 62/225 [00:00<00:01, 120.42it/s]
+ 36%|███▌      | 80/225 [00:00<00:01, 135.28it/s]
+ 44%|████▎     | 98/225 [00:00<00:00, 133.12it/s]
+ 51%|█████     | 114/225 [00:01<00:00, 135.21it/s]
+ 58%|█████▊    | 130/225 [00:01<00:00, 137.48it/s]
+ 64%|██████▍   | 145/225 [00:01<00:00, 135.56it/s]
+ 71%|███████   | 160/225 [00:01<00:00, 134.24it/s]
+ 78%|███████▊  | 175/225 [00:01<00:00, 136.13it/s]
+ 84%|████████▍ | 189/225 [00:01<00:00, 136.62it/s]
+ 90%|█████████ | 203/225 [00:01<00:00, 135.97it/s]
+ 97%|█████████▋| 218/225 [00:01<00:00, 137.90it/s]
+100%|██████████| 225/225 [00:01<00:00, 119.74it/s]
+Evaluation complete: hit_rate@10=0.0111, ndcg@10=0.0048.
+Recommendations saved to C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\LLM-rec\outputs\eval_results_local\a2_id_transformer\recommendations.jsonl
+Metrics saved to C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\LLM-rec\outputs\eval_results_local\a2_id_transformer\metrics.json
+Recommendation diagnostics saved to C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\LLM-rec\outputs\eval_results_local\a2_id_transformer\recommendation_diagnostics.json
+Summary saved to C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\LLM-rec\outputs\eval_results_local\a2_id_transformer\summary.txt
+
+--> [PASSED] Evaluate A2 (ID-Transformer, v1) finished in 25.0s
+
+========================================================================
+[2026-12-13 07:47:07 UTC] STEP: Evaluate B2 (LLM-Transformer raw user emb, v1)
+========================================================================
+$ C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\.venv\Scripts\python.exe -m kuairec.test.main --dataset-root C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\kuairec\data --device cpu --checkpoint C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\LLM-rec\outputs\checkpoints_v1_uniform_negatives\b2_llm_transformer\global_step8080.valid_loss=1.0334\model.pt --result-dir C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\LLM-rec\outputs\eval_results_local\b2_llm_transformer --use-llm-emb --use-user-llm
+
+Loaded KuaiRec interactions from C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\kuairec\data\big_matrix.csv with 7176 users and 10728 items.
+C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\kuairec\train\model.py:41: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.self_attn.num_heads is odd
+  self.encoder = nn.TransformerEncoder(encoder_layer, num_layers=num_blocks)
+
+  0%|          | 0/225 [00:00<?, ?it/s]
+  0%|          | 1/225 [00:00<01:33,  2.39it/s]
+  7%|▋         | 16/225 [00:00<00:05, 39.77it/s]
+ 14%|█▍        | 32/225 [00:00<00:02, 71.48it/s]
+ 20%|██        | 46/225 [00:00<00:02, 89.44it/s]
+ 26%|██▌       | 59/225 [00:00<00:01, 99.56it/s]
+ 32%|███▏      | 72/225 [00:00<00:01, 107.58it/s]
+ 38%|███▊      | 85/225 [00:01<00:01, 110.42it/s]
+ 44%|████▎     | 98/225 [00:01<00:01, 107.43it/s]
+ 49%|████▉     | 111/225 [00:01<00:01, 112.85it/s]
+ 55%|█████▍    | 123/225 [00:01<00:00, 111.16it/s]
+ 60%|██████    | 135/225 [00:01<00:00, 110.72it/s]
+ 65%|██████▌   | 147/225 [00:01<00:00, 106.08it/s]
+ 70%|███████   | 158/225 [00:01<00:00, 106.88it/s]
+ 75%|███████▌  | 169/225 [00:01<00:00, 106.39it/s]
+ 80%|████████  | 180/225 [00:01<00:00, 104.46it/s]
+ 85%|████████▍ | 191/225 [00:02<00:00, 100.83it/s]
+ 90%|████████▉ | 202/225 [00:02<00:00, 89.78it/s] 
+ 94%|█████████▍| 212/225 [00:02<00:00, 89.52it/s]
+ 99%|█████████▊| 222/225 [00:02<00:00, 86.79it/s]
+100%|██████████| 225/225 [00:02<00:00, 90.76it/s]
+Evaluation complete: hit_rate@10=0.0116, ndcg@10=0.0057.
+Recommendations saved to C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\LLM-rec\outputs\eval_results_local\b2_llm_transformer\recommendations.jsonl
+Metrics saved to C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\LLM-rec\outputs\eval_results_local\b2_llm_transformer\metrics.json
+Recommendation diagnostics saved to C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\LLM-rec\outputs\eval_results_local\b2_llm_transformer\recommendation_diagnostics.json
+Summary saved to C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\LLM-rec\outputs\eval_results_local\b2_llm_transformer\summary.txt
+
+--> [PASSED] Evaluate B2 (LLM-Transformer raw user emb, v1) finished in 26.0s
+
+========================================================================
+[2026-12-13 07:47:33 UTC] STEP: Evaluate B2-Gen (LLM-Transformer generative user emb, v1)
+========================================================================
+$ C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\.venv\Scripts\python.exe -m kuairec.test.main --dataset-root C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\kuairec\data --device cpu --checkpoint C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\LLM-rec\outputs\checkpoints_v1_uniform_negatives\b2_gen_llm_transformer\global_step8080.valid_loss=0.9749\model.pt --result-dir C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\LLM-rec\outputs\eval_results_local\b2_gen_llm_transformer --use-llm-emb --use-user-llm --user-llm-path C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\kuairec\embeddings\user_llm_embeddings_generative.npy
+
+Loaded KuaiRec interactions from C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\kuairec\data\big_matrix.csv with 7176 users and 10728 items.
+C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\kuairec\train\model.py:41: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.self_attn.num_heads is odd
+  self.encoder = nn.TransformerEncoder(encoder_layer, num_layers=num_blocks)
+
+  0%|          | 0/225 [00:00<?, ?it/s]
+  0%|          | 1/225 [00:00<01:35,  2.35it/s]
+  7%|▋         | 16/225 [00:00<00:05, 39.17it/s]
+ 14%|█▍        | 32/225 [00:00<00:02, 69.91it/s]
+ 20%|██        | 45/225 [00:00<00:02, 84.94it/s]
+ 25%|██▌       | 57/225 [00:00<00:02, 82.46it/s]
+ 31%|███       | 69/225 [00:00<00:01, 91.31it/s]
+ 36%|███▌      | 80/225 [00:01<00:01, 89.37it/s]
+ 40%|████      | 91/225 [00:01<00:01, 89.42it/s]
+ 45%|████▍     | 101/225 [00:01<00:01, 89.94it/s]
+ 49%|████▉     | 111/225 [00:01<00:01, 92.13it/s]
+ 54%|█████▍    | 121/225 [00:01<00:01, 93.49it/s]
+ 59%|█████▊    | 132/225 [00:01<00:00, 97.34it/s]
+ 64%|██████▎   | 143/225 [00:01<00:00, 98.94it/s]
+ 68%|██████▊   | 154/225 [00:01<00:00, 99.75it/s]
+ 73%|███████▎  | 165/225 [00:01<00:00, 99.95it/s]
+ 78%|███████▊  | 176/225 [00:02<00:00, 94.60it/s]
+ 83%|████████▎ | 186/225 [00:02<00:00, 92.40it/s]
+ 88%|████████▊ | 197/225 [00:02<00:00, 96.44it/s]
+ 92%|█████████▏| 208/225 [00:02<00:00, 98.67it/s]
+ 97%|█████████▋| 218/225 [00:02<00:00, 97.27it/s]
+100%|██████████| 225/225 [00:02<00:00, 85.97it/s]
+Evaluation complete: hit_rate@10=0.0131, ndcg@10=0.0063.
+Recommendations saved to C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\LLM-rec\outputs\eval_results_local\b2_gen_llm_transformer\recommendations.jsonl
+Metrics saved to C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\LLM-rec\outputs\eval_results_local\b2_gen_llm_transformer\metrics.json
+Recommendation diagnostics saved to C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\LLM-rec\outputs\eval_results_local\b2_gen_llm_transformer\recommendation_diagnostics.json
+Summary saved to C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\LLM-rec\outputs\eval_results_local\b2_gen_llm_transformer\summary.txt
+
+--> [PASSED] Evaluate B2-Gen (LLM-Transformer generative user emb, v1) finished in 26.3s
+
+========================================================================
+[2026-12-13 07:47:59 UTC] STEP: Run heuristic baselines (Popularity & Random)
+========================================================================
+$ C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\.venv\Scripts\python.exe C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\LLM-rec\src\eval_baselines.py --maxlen 150 --out C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\LLM-rec\outputs\metrics\heuristic_baselines_local.json
+
+Loaded KuaiRec interactions from C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\kuairec\data\big_matrix.csv with 7176 users and 10728 items.
+matrix=big  users=7176  items=10727  topk=10
+head = top 20% of 7909 interacted items -> 1582 items
+targets: 6213 head / 963 tail
+{
+  "popularity": {
+    "users_evaluated": 7176,
+    "hit_rate@k": 0.05866778149386845,
+    "ndcg@k": 0.02943015452359667,
+    "hit_rate_ci95": [
+      0.05337235228539576,
+      0.0641025641025641
+    ],
+    "head_users": 6213,
+    "head_hit_rate@k": 0.06776114598422663,
+    "head_ndcg@k": 0.03399175742174951,
+    "tail_users": 963,
+    "tail_hit_rate@k": 0.0,
+    "tail_ndcg@k": 0.0
+  },
+  "random": {
+    "users_evaluated": 7176,
+    "hit_rate@k": 0.0009503901895206243,
+    "ndcg@k": 0.00043990735834670036,
+    "hit_rate_ci95": [
+      0.0008821070234113713,
+      0.0010256410256410256
+    ],
+    "head_users": 6213,
+    "head_hit_rate@k": 0.0009898599710284888,
+    "head_ndcg@k": 0.0004559780483376835,
+    "tail_users": 963,
+    "tail_hit_rate@k": 0.0006957424714434061,
+    "tail_ndcg@k": 0.0003362238724547185,
+    "note": "averaged over 100 draws"
+  }
+}
+
+Wrote C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\LLM-rec\outputs\metrics\heuristic_baselines_local.json
+
+--> [PASSED] Run heuristic baselines (Popularity & Random) finished in 151.3s
+
+========================================================================
+[2026-12-13 07:50:31 UTC] STEP: Run transformer head/tail & bootstrap significance analysis
+========================================================================
+$ C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\.venv\Scripts\python.exe C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\LLM-rec\src\analyze_transformer_results.py --eval-dir C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\LLM-rec\outputs\eval_results_local --out C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\LLM-rec\outputs\metrics\transformer_analysis_local.json
+
+Loaded KuaiRec interactions from C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\kuairec\data\big_matrix.csv with 7176 users and 10728 items.
+users=7176  items=10727  topk=10  maxlen=150
+head=1582 items (20%); targets: 6213 head / 963 tail
+
+=== Hit@10 / NDCG@10 (head/tail) ===
+popularity                   hit= 5.87%  ndcg= 2.94%  head= 6.78%  tail= 0.00%
+random                       hit= 0.10%  ndcg= 0.04%  head= 0.10%  tail= 0.07%
+A2_ID_Transformer            hit= 1.11%  ndcg= 0.48%  head= 1.29%  tail= 0.00%
+B2_LLM_Transformer           hit= 1.16%  ndcg= 0.57%  head= 1.32%  tail= 0.10%
+B2_Gen_LLM_Transformer       hit= 1.31%  ndcg= 0.63%  head= 1.50%  tail= 0.10%
+
+=== Paired significance (bootstrap, hit rate) ===
+  A2_ID_Transformer_vs_B2_LLM_Transformer       diff=+0.042pp  CI95=[-0.307, 0.376]  p~0.8156
+* B2_LLM_Transformer_vs_B2_Gen_LLM_Transformer  diff=+0.153pp  CI95=[0.042, 0.265]  p~0.0076
+  A2_ID_Transformer_vs_B2_Gen_LLM_Transformer   diff=+0.195pp  CI95=[-0.167, 0.543]  p~0.3008
+* popularity_vs_A2_ID_Transformer               diff=-4.752pp  CI95=[-5.337, -4.167]  p~0.0000
+* popularity_vs_B2_Gen_LLM_Transformer          diff=-4.557pp  CI95=[-5.156, -3.944]  p~0.0000
+* random_vs_A2_ID_Transformer                   diff=+1.020pp  CI95=[0.791, 1.270]  p~0.0000
+
+Wrote C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\LLM-rec\outputs\metrics\transformer_analysis_local.json
+
+--> [PASSED] Run transformer head/tail & bootstrap significance analysis finished in 171.5s
+
+========================================================================
+[2026-12-13 07:53:22 UTC] STEP: Run popularity debiasing rerank sweep
+========================================================================
+$ C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\.venv\Scripts\python.exe C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\LLM-rec\src\rerank_popularity_debias.py --out C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\LLM-rec\outputs\metrics\popularity_debias_sweep_local.json
+
+Restoring preprocessing from C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\LLM-rec\outputs\checkpoints_v1_uniform_negatives\a2_id_transformer\global_step100.valid_loss=8.8093\metadata.json: trim=150 head_downsample=0.01/0.3
+Loaded KuaiRec interactions from C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\kuairec\data\big_matrix.csv with 7176 users and 10728 items.
+users=7176  items=10727  maxlen=150
+head=1582 items; targets: 6115 head / 1061 tail
+
+=== A2_ID_Transformer: C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\LLM-rec\outputs\checkpoints_v1_uniform_negatives\a2_id_transformer\global_step8080.valid_loss=0.9053\model.pt ===
+C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\kuairec\train\model.py:41: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.self_attn.num_heads is odd
+  self.encoder = nn.TransformerEncoder(encoder_layer, num_layers=num_blocks)
+  lambda=0.00  hit= 1.11%  head= 1.31%  tail= 0.00%
+  lambda=0.10  hit= 0.13%  head= 0.02%  tail= 0.75%
+  lambda=0.20  hit= 0.07%  head= 0.00%  tail= 0.47%
+  lambda=0.30  hit= 0.08%  head= 0.00%  tail= 0.57%
+  lambda=0.50  hit= 0.10%  head= 0.00%  tail= 0.66%
+  lambda=0.75  hit= 0.10%  head= 0.00%  tail= 0.66%
+  lambda=1.00  hit= 0.10%  head= 0.00%  tail= 0.66%
+  lambda=1.50  hit= 0.10%  head= 0.00%  tail= 0.66%
+  lambda=2.00  hit= 0.10%  head= 0.00%  tail= 0.66%
+  lambda=3.00  hit= 0.10%  head= 0.00%  tail= 0.66%
+
+=== B2_LLM_Transformer: C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\LLM-rec\outputs\checkpoints_v1_uniform_negatives\b2_llm_transformer\global_step8080.valid_loss=1.0334\model.pt ===
+C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\kuairec\train\model.py:41: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.self_attn.num_heads is odd
+  self.encoder = nn.TransformerEncoder(encoder_layer, num_layers=num_blocks)
+  lambda=0.00  hit= 1.16%  head= 1.34%  tail= 0.09%
+  lambda=0.10  hit= 0.08%  head= 0.02%  tail= 0.47%
+  lambda=0.20  hit= 0.08%  head= 0.00%  tail= 0.57%
+  lambda=0.30  hit= 0.08%  head= 0.00%  tail= 0.57%
+  lambda=0.50  hit= 0.10%  head= 0.00%  tail= 0.66%
+  lambda=0.75  hit= 0.10%  head= 0.00%  tail= 0.66%
+  lambda=1.00  hit= 0.10%  head= 0.00%  tail= 0.66%
+  lambda=1.50  hit= 0.10%  head= 0.00%  tail= 0.66%
+  lambda=2.00  hit= 0.10%  head= 0.00%  tail= 0.66%
+  lambda=3.00  hit= 0.10%  head= 0.00%  tail= 0.66%
+
+=== B2_Gen_LLM_Transformer: C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\LLM-rec\outputs\checkpoints_v1_uniform_negatives\b2_gen_llm_transformer\global_step8080.valid_loss=0.9749\model.pt ===
+  lambda=0.00  hit= 1.31%  head= 1.52%  tail= 0.09%
+  lambda=0.10  hit= 0.10%  head= 0.02%  tail= 0.57%
+  lambda=0.20  hit= 0.08%  head= 0.00%  tail= 0.57%
+  lambda=0.30  hit= 0.08%  head= 0.00%  tail= 0.57%
+  lambda=0.50  hit= 0.10%  head= 0.00%  tail= 0.66%
+  lambda=0.75  hit= 0.10%  head= 0.00%  tail= 0.66%
+  lambda=1.00  hit= 0.10%  head= 0.00%  tail= 0.66%
+  lambda=1.50  hit= 0.10%  head= 0.00%  tail= 0.66%
+  lambda=2.00  hit= 0.10%  head= 0.00%  tail= 0.66%
+  lambda=3.00  hit= 0.10%  head= 0.00%  tail= 0.66%
+
+Wrote C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\LLM-rec\outputs\metrics\popularity_debias_sweep_local.json
+
+--> [PASSED] Run popularity debiasing rerank sweep finished in 41.5s
+
+========================================================================
+[2026-12-13 07:54:04 UTC] STEP: Regenerate paper figures
+========================================================================
+$ C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\.venv\Scripts\python.exe C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\LLM-rec\src\generate_paper_figures_v2.py
+
+wrote C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\Generative_AI_for_Short_Video_Feed_Recommendation_on_KuaiRec__A_Proxy_Study_for_In_Feed_Ad_Optimization\img\fig2_mlp_regression.png  (MSE 2.8920 / 2.6377 / 2.5908)
+wrote C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\Generative_AI_for_Short_Video_Feed_Recommendation_on_KuaiRec__A_Proxy_Study_for_In_Feed_Ad_Optimization\img\fig3_ablation.png
+wrote C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\Generative_AI_for_Short_Video_Feed_Recommendation_on_KuaiRec__A_Proxy_Study_for_In_Feed_Ad_Optimization\img\fig5_head_tail.png
+
+--> [PASSED] Regenerate paper figures finished in 1.6s
+
+========================================================================
+[2026-12-13 07:54:05 UTC] ALL STEPS COMPLETED SUCCESSFULLY
+========================================================================
+  Plain-text log  : C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\logs.txt
+  Markdown report : C:\Users\venka\OneDrive\Desktop\AdRec-GenAI\REPRODUCTION_REPORT.md
